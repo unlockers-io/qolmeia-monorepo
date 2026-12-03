@@ -83,7 +83,7 @@ const ApprovalsView = ({ filtered, items }: ApprovalsViewProps) => {
           <div>
             <div
               aria-hidden
-              className="hidden grid-cols-approvals items-center gap-3 border-b border-border bg-secondary/40 px-5 py-3 font-mono text-xs tracking-wide text-muted-foreground uppercase xl:grid"
+              className="hidden grid-cols-approvals items-center gap-3 border-b border-border bg-secondary/40 px-5 py-3 font-mono text-xs tracking-wide whitespace-nowrap text-muted-foreground uppercase xl:grid"
             >
               <span>Ação</span>
               <span>Empresa</span>
@@ -98,7 +98,7 @@ const ApprovalsView = ({ filtered, items }: ApprovalsViewProps) => {
                 return (
                   <li className="border-b border-border/60 last:border-b-0" key={action.id}>
                     <Link
-                      className="grid gap-3 px-4 py-4 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:grid-cols-2 xl:grid-cols-approvals xl:items-center xl:px-5 xl:py-3.5"
+                      className="grid gap-3 px-4 py-4 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/50 sm:grid-cols-2 xl:grid-cols-approvals xl:items-center xl:px-5 xl:py-3.5"
                       href={`/approvals/${action.id}`}
                     >
                       <div className="flex min-w-0 items-center gap-2.5 sm:col-span-2 xl:col-span-1">

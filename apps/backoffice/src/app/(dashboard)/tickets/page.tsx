@@ -43,7 +43,7 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
         <div>
           <div
             aria-hidden
-            className="hidden grid-cols-tickets gap-3 border-b border-border bg-muted/40 px-6 py-3 font-mono text-xs tracking-wide text-muted-foreground uppercase xl:grid"
+            className="hidden grid-cols-tickets gap-3 border-b border-border bg-muted/40 px-6 py-3 font-mono text-xs tracking-wide whitespace-nowrap text-muted-foreground uppercase xl:grid"
           >
             <span>Entregável</span>
             <span>Empresa</span>
@@ -55,7 +55,7 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
             {items.map((ticket) => (
               <li key={ticket.id}>
                 <Link
-                  className="grid gap-3 border-b border-border/60 px-4 py-4 transition-colors outline-none last:border-b-0 hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:grid-cols-2 xl:grid-cols-tickets xl:items-center xl:px-6 xl:py-3.5"
+                  className="grid gap-3 border-b border-border/60 px-4 py-4 transition-colors outline-none last:border-b-0 hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/50 sm:grid-cols-2 xl:grid-cols-tickets xl:items-center xl:px-6 xl:py-3.5"
                   href={`/tickets/${ticket.id}`}
                 >
                   <div className="min-w-0 sm:col-span-2 xl:col-span-1">

@@ -48,7 +48,7 @@ const NavView = ({ dependencies, orgName }: NavProps & { dependencies: NavDepend
                     "flex min-h-11 shrink-0 items-center rounded-lg px-3 py-1.5 text-sm transition-colors",
                     active
                       ? "bg-highlight-surface font-semibold text-primary"
-                      : "font-medium text-muted-foreground hover:text-foreground",
+                      : "font-medium text-muted-foreground hover:text-foreground active:bg-highlight-surface/50",
                   )}
                   href={item.href}
                 >

@@ -39,7 +39,7 @@ const SummaryItem = ({ emphasis = false, href, label, sub, value }: SummaryItemP
     <div className="px-5 py-4">{content}</div>
   ) : (
     <Link
-      className="block px-5 py-4 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+      className="block px-5 py-4 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/50"
       href={href}
     >
       {content}

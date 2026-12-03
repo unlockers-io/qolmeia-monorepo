@@ -127,7 +127,7 @@ const SidebarNav = ({ mobile = false, pathname, pendingCount }: SidebarNavProps)
             "[&_svg]:size-4.5",
             active
               ? "bg-highlight-surface font-semibold text-primary"
-              : "font-medium text-muted-foreground hover:bg-highlight-surface/50 hover:text-foreground",
+              : "font-medium text-muted-foreground hover:bg-highlight-surface/50 hover:text-foreground active:bg-highlight-surface/50",
           )}
           href={item.href}
           key={item.href}

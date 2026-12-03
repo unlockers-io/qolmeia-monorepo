@@ -234,7 +234,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                   "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-card text-muted-foreground hover:text-foreground",
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground active:bg-accent",
                 )}
                 disabled={!ready}
                 key={chip.key}
@@ -315,8 +315,8 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                         >
                           {asset.name}
                         </p>
-                        <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                          {KIND_LABEL[asset.kind]} · {formatBytes(asset.size)}
+                        <p className="truncate font-mono text-xs tracking-wide text-muted-foreground uppercase">
+                          {formatBytes(asset.size)} · {KIND_LABEL[asset.kind]}
                         </p>
                       </div>
                       <Eye aria-hidden className="size-4 shrink-0 text-muted-foreground" />

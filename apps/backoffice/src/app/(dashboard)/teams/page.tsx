@@ -64,7 +64,7 @@ const TeamsGrid = ({ companies, sample }: TeamsGridProps) => (
 
               return (
                 <Link
-                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/50"
                   href={`/teams/${company.id}/members/${m.id}`}
                   key={m.id}
                 >

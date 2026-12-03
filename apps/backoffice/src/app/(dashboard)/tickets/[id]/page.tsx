@@ -186,7 +186,7 @@ const TicketDetailsCard = ({ relatedAction, ticket }: TicketDetailsCardProps) =>
         <div className="mt-4 border-t border-border pt-3.5">
           <div className="mb-2 text-xs text-muted-foreground">Ação relacionada</div>
           <Link
-            className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent/50"
             href={`/approvals/${relatedAction.id}`}
           >
             <span

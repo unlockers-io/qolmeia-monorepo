@@ -108,7 +108,7 @@ const PendingApprovals = ({ pending }: { pending: ReadonlyArray<PendingRow> | nu
       {pending.slice(0, 4).map((action) => (
         <li className="border-b border-border last:border-b-0" key={action.id}>
           <Link
-            className="flex items-center gap-3 px-4.5 py-3.25 transition-colors outline-none hover:bg-highlight-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+            className="flex items-center gap-3 px-4.5 py-3.25 transition-colors outline-none hover:bg-highlight-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-highlight-surface/40"
             href={`/approvals/${action.id}`}
           >
             <span
