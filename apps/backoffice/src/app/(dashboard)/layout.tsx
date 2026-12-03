@@ -54,7 +54,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => (
     <Suspense fallback={<SidebarSkeleton />}>
       <SidebarData />
     </Suspense>
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-w-0 flex-1 flex-col">
       <main className="flex-1 px-4 py-6 pb-16 sm:px-6 md:px-10 md:py-8" id={MAIN_CONTENT_ID}>
         <div className="mx-auto w-full max-w-6xl">{children}</div>
       </main>

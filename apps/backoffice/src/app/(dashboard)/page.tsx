@@ -155,7 +155,7 @@ const HomeView = ({ companies, now, pending, recentEvents, tickets }: HomeViewPr
         <CompanySummary companies={companies} />
       </dl>
     </Card>
-    <div className="grid gap-3.5 lg:grid-cols-approval">
+    <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-approval">
       <Card className="gap-0 overflow-hidden p-0">
         <div className="flex items-center border-b border-border px-4.5 py-3.75">
           <h2 className="text-body-sm font-bold text-foreground">Próximas aprovações</h2>

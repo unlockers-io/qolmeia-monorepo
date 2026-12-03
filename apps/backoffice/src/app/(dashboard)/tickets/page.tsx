@@ -43,7 +43,7 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
         <div>
           <div
             aria-hidden
-            className="hidden grid-cols-tickets gap-3 border-b border-border bg-muted/40 px-6 py-3 font-mono text-xs tracking-wide text-muted-foreground uppercase md:grid"
+            className="hidden grid-cols-tickets gap-3 border-b border-border bg-muted/40 px-6 py-3 font-mono text-xs tracking-wide text-muted-foreground uppercase xl:grid"
           >
             <span>Entregável</span>
             <span>Empresa</span>
@@ -55,17 +55,17 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
             {items.map((ticket) => (
               <li key={ticket.id}>
                 <Link
-                  className="grid gap-3 border-b border-border/60 px-4 py-4 transition-colors outline-none last:border-b-0 hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:grid-cols-2 md:grid-cols-tickets md:items-center md:px-6 md:py-3.5"
+                  className="grid gap-3 border-b border-border/60 px-4 py-4 transition-colors outline-none last:border-b-0 hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:grid-cols-2 xl:grid-cols-tickets xl:items-center xl:px-6 xl:py-3.5"
                   href={`/tickets/${ticket.id}`}
                 >
-                  <div className="min-w-0 sm:col-span-2 md:col-span-1">
+                  <div className="min-w-0 sm:col-span-2 xl:col-span-1">
                     <div className="truncate text-sm font-semibold text-foreground">
                       {ticket.title}
                     </div>
                     <div className="font-mono text-xs text-muted-foreground">{ticket.id}</div>
                   </div>
                   <div className="min-w-0">
-                    <span className="mb-1 block text-xs font-medium text-muted-foreground md:hidden">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground xl:hidden">
                       Empresa
                     </span>
                     <span className="block truncate text-label text-foreground/70">
@@ -73,7 +73,7 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <span className="mb-1 block text-xs font-medium text-muted-foreground md:hidden">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground xl:hidden">
                       Agente
                     </span>
                     <div className="flex items-center gap-2">
@@ -92,13 +92,13 @@ const TicketsCard = ({ items, now }: TicketsCardProps) => (
                     </div>
                   </div>
                   <div>
-                    <span className="mb-1 block text-xs font-medium text-muted-foreground md:hidden">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground xl:hidden">
                       Status
                     </span>
                     <StatusPill {...TICKET_STATUS[ticket.status]} />
                   </div>
                   <div>
-                    <span className="mb-1 block text-xs font-medium text-muted-foreground md:hidden">
+                    <span className="mb-1 block text-xs font-medium text-muted-foreground xl:hidden">
                       Atualizado
                     </span>
                     <span className="text-xs text-muted-foreground">

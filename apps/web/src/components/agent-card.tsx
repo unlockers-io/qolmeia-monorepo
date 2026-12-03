@@ -28,7 +28,7 @@ const AgentCard = ({ member, variant }: AgentCardProps) => {
   );
 
   return (
-    <article className="flex items-center gap-3">
+    <article className="flex flex-wrap items-center gap-3">
       <span
         aria-hidden
         className={cn(
@@ -39,11 +39,14 @@ const AgentCard = ({ member, variant }: AgentCardProps) => {
       >
         {agentInitials(member.displayName)}
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-32">
         <div className="flex items-center gap-1.5">
           <h3 className="truncate text-sm font-semibold">{member.displayName}</h3>
           {member.hasPromptOverride && (
-            <Pencil aria-label="Prompt personalizado" className="size-3 text-muted-foreground" />
+            <Pencil
+              aria-label="Prompt personalizado"
+              className="size-3 shrink-0 text-muted-foreground"
+            />
           )}
         </div>
         {detailed ? (

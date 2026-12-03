@@ -27,6 +27,10 @@ describe("formatDurationSeconds", () => {
     expect(formatDurationSeconds(3600)).toBe("1h");
     expect(formatDurationSeconds(3 * 3600 + 5 * 60)).toBe("3h5min");
   });
+  it("rolls up to days from 48 hours", () => {
+    expect(formatDurationSeconds(47 * 3600)).toBe("47h");
+    expect(formatDurationSeconds(26_280 * 3600)).toBe("1095d");
+  });
 });
 
 describe("truncate", () => {
@@ -38,5 +42,9 @@ describe("truncate", () => {
     const out = truncate("a".repeat(200), 50);
     expect(out.length).toBeLessThanOrEqual(50);
     expect(out.endsWith("…")).toBe(true);
+  });
+
+  it("never splits an emoji", () => {
+    expect(truncate("🦊🦊🦊", 2)).toBe("🦊…");
   });
 });

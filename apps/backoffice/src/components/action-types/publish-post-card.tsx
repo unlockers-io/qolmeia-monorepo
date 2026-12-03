@@ -75,8 +75,9 @@ const PublishPostCard = ({ agent, proposed }: PublishPostCardProps) => {
           <ul className="flex flex-wrap gap-1.5">
             {draft.hashtags.map((tag) => (
               <li
-                className="rounded-full bg-highlight-surface px-2 py-2 text-xs font-medium text-highlight-surface-foreground"
+                className="max-w-full truncate rounded-full bg-highlight-surface px-2 py-2 text-xs font-medium text-highlight-surface-foreground"
                 key={tag}
+                title={`#${tag}`}
               >
                 #{tag}
               </li>

@@ -4,6 +4,8 @@ import type { PrismaClient } from "#/lib/db";
 import { emitTeamEvent } from "#/team/events";
 import { correspondentIdFor } from "#/team/ids";
 
+const GRAPHEMES = new Intl.Segmenter("pt-BR", { granularity: "grapheme" });
+
 type DelegationInput = {
   brief: string;
   companyId: string;
@@ -71,7 +73,9 @@ const delegateTicket = async (
       id: ticketId,
       origin: "delegation",
       status: "in_progress",
-      title: input.brief.slice(0, 80),
+      title: Array.from(GRAPHEMES.segment(input.brief), (part) => part.segment)
+        .slice(0, 80)
+        .join(""),
     },
   });
 

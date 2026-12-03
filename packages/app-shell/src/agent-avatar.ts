@@ -25,9 +25,9 @@ const agentInitials = (name: string): string =>
   name
     .trim()
     .split(/\s+/v)
-    .filter(Boolean)
+    .filter((word) => /^[\p{L}\p{N}]/v.test(word))
     .slice(0, 2)
-    .map((word) => word.at(0)?.toLocaleUpperCase("pt-BR") ?? "")
+    .map((word) => String.fromCodePoint(word.codePointAt(0) ?? 0).toLocaleUpperCase("pt-BR"))
     .join("") || "?";
 
 const agentRoleLabel = (role: AgentRole, templateName: string | null): string => {

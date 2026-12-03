@@ -3,7 +3,7 @@
 @import "@repo/app-shell/styles.css";
 
 @utility grid-cols-tickets {
-  grid-template-columns: 1fr 9rem 8.5rem 11rem 6rem;
+  grid-template-columns: minmax(0, 1fr) 9rem 8.5rem 11rem 6rem;
 }
 
 @theme inline {
@@ -19,7 +19,7 @@
 }
 
 @utility grid-cols-approvals {
-  grid-template-columns: 1fr 180px 150px 110px 92px;
+  grid-template-columns: minmax(0, 1fr) 180px 150px 110px 92px;
 }
 
 @theme {
@@ -27,11 +27,11 @@
 }
 
 @utility grid-cols-approval {
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 @utility grid-cols-ticket-detail {
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 }
 
 @theme inline {

@@ -294,7 +294,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background font-sans wrap-break-word text-foreground;
   }
 }
 

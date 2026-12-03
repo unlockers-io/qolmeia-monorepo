@@ -210,7 +210,7 @@ const TicketDetail = ({ actions, now, ticket }: TicketDetailProps) => {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-start gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-64">
           <div className="mb-1.5 font-mono text-xs text-muted-foreground">{ticket.id}</div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
             {truncate(ticket.brief, 80)}
@@ -224,7 +224,7 @@ const TicketDetail = ({ actions, now, ticket }: TicketDetailProps) => {
         <StatusPill {...TICKET_STATUS[ticket.status]} />
       </header>
 
-      <div className="grid items-start gap-4 lg:grid-cols-ticket-detail">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-ticket-detail">
         <div className="flex flex-col gap-4">
           <ExecutionCard actions={actions} now={now} />
           <DeliverableCard

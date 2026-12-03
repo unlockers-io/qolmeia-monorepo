@@ -72,7 +72,7 @@ const ApprovalDetailView = ({ decision, detail, now }: ApprovalDetailViewProps) 
         <StatusPill {...ACTION_STATUS[action.status]} />
       </header>
 
-      <div className="grid items-start gap-4 lg:grid-cols-approval">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-approval">
         <div className="flex flex-col gap-4">
           <PreviousRound round={previousRound} roundIndex={roundIndex} />
           <ActionCard action={action} />

@@ -266,7 +266,9 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
             }}
             type="checkbox"
           />
-          {selected.size > 0 ? `${selected.size} selecionado(s)` : "Selecionar todos"}
+          {selected.size > 0
+            ? `${selected.size} ${selected.size === 1 ? "selecionado" : "selecionados"}`
+            : "Selecionar todos"}
         </label>
         {selected.size > 0 ? (
           <Button
@@ -307,8 +309,13 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                     <AssetPreview asset={asset} />
                     <div className="flex items-center gap-2 border-t border-border px-3 py-2.5">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-foreground">{asset.name}</p>
-                        <p className="truncate font-mono text-xs tracking-wide text-muted-foreground uppercase">
+                        <p
+                          className="truncate text-sm font-medium text-foreground"
+                          title={asset.name}
+                        >
+                          {asset.name}
+                        </p>
+                        <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
                           {KIND_LABEL[asset.kind]} · {formatBytes(asset.size)}
                         </p>
                       </div>
