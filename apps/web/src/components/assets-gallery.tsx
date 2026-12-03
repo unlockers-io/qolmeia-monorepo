@@ -336,7 +336,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
               />
               <button
                 aria-label={`Excluir ${asset.name}`}
-                className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:bg-background hover:text-destructive"
+                className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors after:absolute after:-inset-2 hover:bg-background hover:text-destructive active:bg-background active:text-destructive"
                 disabled={!ready}
                 onClick={() => {
                   dispatch({ ids: [asset.id], type: "requestDelete" });
