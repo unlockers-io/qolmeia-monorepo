@@ -108,7 +108,7 @@ const PendingApprovals = ({ pending }: { pending: ReadonlyArray<PendingRow> | nu
       {pending.slice(0, 4).map((action) => (
         <li className="border-b border-border last:border-b-0" key={action.id}>
           <Link
-            className="flex items-center gap-3 px-4.5 py-3.25 transition-colors outline-none hover:bg-highlight-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+            className="flex items-center gap-3 px-4.5 py-3.25 transition-colors outline-none hover:bg-highlight-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-highlight-surface/40"
             href={`/approvals/${action.id}`}
           >
             <span
@@ -155,7 +155,7 @@ const HomeView = ({ companies, now, pending, recentEvents, tickets }: HomeViewPr
         <CompanySummary companies={companies} />
       </dl>
     </Card>
-    <div className="grid gap-3.5 lg:grid-cols-approval">
+    <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-approval">
       <Card className="gap-0 overflow-hidden p-0">
         <div className="flex items-center border-b border-border px-4.5 py-3.75">
           <h2 className="text-body-sm font-bold text-foreground">Próximas aprovações</h2>

@@ -50,6 +50,28 @@
 
   html {
     scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+
+  a,
+  button,
+  label,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   ::-webkit-scrollbar {
@@ -294,7 +316,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background font-sans wrap-break-word text-foreground;
   }
 }
 
@@ -364,7 +386,7 @@
 }
 
 :root {
-  --layout-max-h-dialog-viewport: 85vh;
+  --layout-max-h-dialog-viewport: 85dvh;
 }
 
 @theme {
@@ -451,4 +473,8 @@
   --ease-message-scroll-in: cubic-bezier(0.23, 1, 0.32, 1);
   --radius-checkbox: 4px;
   --layout-max-w-dialog-viewport: calc(100% - 2rem);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

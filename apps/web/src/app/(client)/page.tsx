@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 export const instant = true;
 
 const ActiveChat = ({ chat, sidebar }: { chat: ReactNode; sidebar: ReactNode }) => (
-  <div className="flex min-h-0 flex-1 bg-background" data-chat>
+  <div className="flex min-h-0 flex-1 bg-card pb-safe" data-chat>
     <div className="flex min-w-0 flex-1 flex-col">{chat}</div>
-    <div className="hidden lg:flex">{sidebar}</div>
+    <div className="hidden min-h-0 lg:flex">{sidebar}</div>
   </div>
 );
 
@@ -35,7 +35,7 @@ const ChatContent = async () => {
     const templates = await fetchCatalogue(apiGetServer);
 
     return (
-      <div className="flex min-h-0 flex-1 flex-col bg-background" data-chat>
+      <div className="flex min-h-0 flex-1 flex-col bg-card pb-safe" data-chat>
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <Chat agent="planner" companyId={companyId} />
         </div>

@@ -27,7 +27,7 @@ const EmptyState = ({ className, description, icon, title }: EmptyStateProps) =>
     ) : null}
     {isRenderable(title) ? <p className="text-sm font-medium text-foreground">{title}</p> : null}
     {isRenderable(description) ? (
-      <p className="max-w-md text-sm text-muted-foreground">{description}</p>
+      <p className="max-w-md text-sm text-pretty text-muted-foreground">{description}</p>
     ) : null}
   </div>
 );

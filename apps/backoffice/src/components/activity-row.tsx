@@ -17,7 +17,7 @@ const ActivityRow = ({ now, row }: ActivityRowProps) => {
 
   return (
     <li className="flex flex-col gap-2 border-b border-border px-5 py-3 last:border-b-0">
-      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 md:flex-nowrap">
+      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 xl:flex-nowrap">
         <span
           className={cn(
             "inline-flex shrink-0 items-center rounded-md px-2 py-1 text-xs font-medium",
@@ -27,13 +27,16 @@ const ActivityRow = ({ now, row }: ActivityRowProps) => {
         >
           {style.label}
         </span>
-        <span className="order-last w-full text-sm text-foreground md:order-0 md:w-auto md:min-w-0 md:flex-1 md:truncate">
+        <span className="order-last w-full text-sm text-foreground xl:order-0 xl:w-auto xl:min-w-0 xl:flex-1 xl:truncate">
           {row.summary}
         </span>
-        <span className="text-xs whitespace-nowrap text-muted-foreground md:shrink-0">
+        <span
+          className="min-w-0 truncate text-xs text-muted-foreground xl:max-w-56 xl:shrink-0"
+          title={row.companyName}
+        >
           {row.companyName}
         </span>
-        <time className="ml-auto text-xs whitespace-nowrap text-muted-foreground md:ml-0 md:min-w-24 md:shrink-0 md:text-right">
+        <time className="ml-auto shrink-0 text-xs whitespace-nowrap text-muted-foreground xl:ml-0 xl:min-w-24 xl:text-right">
           {formatRelative(row.createdAt, now)}
         </time>
       </div>

@@ -40,6 +40,9 @@ const createUseTeamRoster = ({ fetchRoster, subscribeToTeamEvents }: TeamRosterD
     companyId: string,
     initialData?: ReadonlyArray<TeamMemberView>,
   ): UseTeamRosterResult => {
+    // shortcut: Next 16.4 React Compiler hoists the query closure out of this factory and loses `fetchRoster`, remove when the roster loads without it
+    "use no memo";
+
     const queryClient = useQueryClient();
 
     const {
