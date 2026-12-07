@@ -23,8 +23,6 @@ const cleanup = async () => {
     console.log(
       `[E2E Cleanup] Deleted ${users.count} user(s), ${verifications.count} verification(s)`,
     );
-  } catch (error) {
-    console.error("[E2E Cleanup] Failed to clean up:", error);
   } finally {
     await prisma.$disconnect();
   }

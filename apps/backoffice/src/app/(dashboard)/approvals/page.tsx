@@ -161,12 +161,11 @@ const ApprovalsView = ({ filtered, items }: ApprovalsViewProps) => {
 const ApprovalsContent = async () => {
   const [res, coverage] = await Promise.all([
     getPendingActions(apiGetServer),
-    getCoverage(apiGetServer).catch(() => null),
+    getCoverage(apiGetServer),
   ]);
 
   const filtered =
-    coverage !== null &&
-    (coverage.assigned.companies.length > 0 || coverage.assigned.disciplines.length > 0);
+    coverage.assigned.companies.length > 0 || coverage.assigned.disciplines.length > 0;
 
   return <ApprovalsView filtered={filtered} items={res.items} />;
 };
