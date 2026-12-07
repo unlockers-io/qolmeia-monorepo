@@ -3,11 +3,11 @@
 @import "@repo/app-shell/styles.css";
 
 @utility max-h-dialog-body {
-  max-height: 64vh;
+  max-height: 64dvh;
 }
 
 @utility max-h-popover-viewport {
-  max-height: 60vh;
+  max-height: 60dvh;
 }
 
 @utility w-nav-bleed {

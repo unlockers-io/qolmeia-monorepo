@@ -234,7 +234,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                   "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-card text-muted-foreground hover:text-foreground",
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground active:bg-accent",
                 )}
                 disabled={!ready}
                 key={chip.key}
@@ -266,7 +266,9 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
             }}
             type="checkbox"
           />
-          {selected.size > 0 ? `${selected.size} selecionado(s)` : "Selecionar todos"}
+          {selected.size > 0
+            ? `${selected.size} ${selected.size === 1 ? "selecionado" : "selecionados"}`
+            : "Selecionar todos"}
         </label>
         {selected.size > 0 ? (
           <Button
@@ -307,9 +309,14 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                     <AssetPreview asset={asset} />
                     <div className="flex items-center gap-2 border-t border-border px-3 py-2.5">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-foreground">{asset.name}</p>
+                        <p
+                          className="truncate text-sm font-medium text-foreground"
+                          title={asset.name}
+                        >
+                          {asset.name}
+                        </p>
                         <p className="truncate font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                          {KIND_LABEL[asset.kind]} · {formatBytes(asset.size)}
+                          {formatBytes(asset.size)} · {KIND_LABEL[asset.kind]}
                         </p>
                       </div>
                       <Eye aria-hidden className="size-4 shrink-0 text-muted-foreground" />
@@ -329,7 +336,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
               />
               <button
                 aria-label={`Excluir ${asset.name}`}
-                className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:bg-background hover:text-destructive"
+                className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors after:absolute after:-inset-2 hover:bg-background hover:text-destructive active:bg-background active:text-destructive"
                 disabled={!ready}
                 onClick={() => {
                   dispatch({ ids: [asset.id], type: "requestDelete" });

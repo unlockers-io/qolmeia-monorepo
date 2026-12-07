@@ -16,12 +16,14 @@ const bodyFont = hanken.className;
 
 const viewport: Viewport = {
   initialScale: 1,
+  interactiveWidget: "resizes-content",
   maximumScale: 5,
   themeColor: [
     { color: "white", media: "(prefers-color-scheme: light)" },
-    { color: "black", media: "(prefers-color-scheme: dark)" },
+    { color: "#1c1917", media: "(prefers-color-scheme: dark)" },
   ],
   userScalable: true,
+  viewportFit: "cover",
   width: "device-width",
 };
 

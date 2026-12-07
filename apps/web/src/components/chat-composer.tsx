@@ -264,6 +264,7 @@ const ChatComposer = ({ onSend, status }: ChatComposerProps) => {
             "placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:text-sm",
           )}
           disabled={submitting}
+          enterKeyHint="send"
           name="message"
           onChange={(event) => {
             setInput(event.currentTarget.value);

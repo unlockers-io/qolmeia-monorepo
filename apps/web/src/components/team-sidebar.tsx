@@ -61,7 +61,7 @@ type TeamSidebarViewProps = {
 const TeamSidebarView = ({ error, members }: TeamSidebarViewProps) => (
   <aside
     aria-label="Seu time"
-    className="hidden w-75 flex-col gap-2.5 border-l border-border bg-card p-4.5 lg:flex"
+    className="hidden min-h-0 w-75 flex-col gap-2.5 overflow-y-auto overscroll-contain border-l border-border bg-card px-4.5 pt-4.5 lg:flex"
   >
     <h2 className="mb-0.5 text-sm font-semibold">Seu Time</h2>
     {error && (
@@ -80,12 +80,14 @@ const TeamSidebarView = ({ error, members }: TeamSidebarViewProps) => (
         </ul>
       )}
     </Skeleton>
-    <Link
-      className="mt-auto inline-flex items-center justify-center gap-1 rounded-panel border border-dashed border-input px-3 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-highlight-surface"
-      href="/empresa"
-    >
-      + Contratar mais agentes
-    </Link>
+    <div className="sticky bottom-0 mt-auto bg-card py-4.5">
+      <Link
+        className="flex items-center justify-center gap-1 rounded-panel border border-dashed border-input px-3 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-highlight-surface active:bg-highlight-surface"
+        href="/empresa"
+      >
+        + Contratar mais agentes
+      </Link>
+    </div>
   </aside>
 );
 

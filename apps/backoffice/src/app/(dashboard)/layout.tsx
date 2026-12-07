@@ -27,12 +27,13 @@ const SidebarData = async () => {
 
 const SidebarSkeleton = () => (
   <>
-    <div
-      aria-hidden
-      className="flex h-24 flex-col gap-3 border-b border-border bg-card p-4 md:hidden"
-    >
-      <SkeletonBox height={24} width={96} />
-      <SkeletonBox height={32} width="100%" />
+    <div aria-hidden className="flex flex-col border-b border-border bg-card md:hidden">
+      <div className="flex h-14 items-center px-4">
+        <SkeletonBox height={24} width={96} />
+      </div>
+      <div className="flex h-13 items-start px-3">
+        <SkeletonBox height={44} width="100%" />
+      </div>
     </div>
     <aside
       aria-hidden
@@ -54,7 +55,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => (
     <Suspense fallback={<SidebarSkeleton />}>
       <SidebarData />
     </Suspense>
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-w-0 flex-1 flex-col">
       <main className="flex-1 px-4 py-6 pb-16 sm:px-6 md:px-10 md:py-8" id={MAIN_CONTENT_ID}>
         <div className="mx-auto w-full max-w-6xl">{children}</div>
       </main>

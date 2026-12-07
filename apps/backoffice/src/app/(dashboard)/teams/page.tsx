@@ -32,7 +32,7 @@ type TeamsGridProps = {
 };
 
 const TeamsGrid = ({ companies, sample }: TeamsGridProps) => (
-  <div className="grid gap-4 md:grid-cols-2">
+  <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
     {companies.map((company) => {
       const companyStatus = COMPANY_STATUS[company.status];
 
@@ -48,7 +48,8 @@ const TeamsGrid = ({ companies, sample }: TeamsGridProps) => (
             <div className="min-w-0 flex-1">
               <div className="truncate font-semibold text-foreground">{company.name}</div>
               <div className="text-xs text-muted-foreground">
-                {company.members.length} agentes · brief {company.briefPercent}%
+                {company.members.length} {company.members.length === 1 ? "agente" : "agentes"} ·
+                brief {company.briefPercent}%
               </div>
             </div>
             <StatusPill
@@ -63,7 +64,7 @@ const TeamsGrid = ({ companies, sample }: TeamsGridProps) => (
 
               return (
                 <Link
-                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors outline-none hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/50"
                   href={`/teams/${company.id}/members/${m.id}`}
                   key={m.id}
                 >
