@@ -66,7 +66,7 @@ const TICKET_TITLES = [
   "<b>Negrito</b> &amp; **markdown** que deve aparecer como texto literal",
   "🦊🦊🦊 Três posts para o cardápio de verão 🦊🦊🦊",
   "حملة رمضان لمتجر الحلويات",
-];
+] as const;
 
 const ACTIVITY_TYPES = [
   "ACTION_PROPOSED",
@@ -83,7 +83,38 @@ const ACTIVITY_TYPES = [
   "CUSTOMER_INVITED",
   "TICKET_CREATED",
   "SOMETHING_NOBODY_CATEGORISED_YET",
-];
+] as const;
+
+const ACTIVITY_SUMMARIES = [
+  LONG_SUMMARY,
+  "Ok",
+  `Convite enviado para ${LONG_EMAIL}`,
+  LONG_URL,
+] as const;
+
+const PUBLISH_POST_PROPOSAL = {
+  assetIds: [`${LONG}-asset-0`, `${LONG}-asset-1`, "missing-asset"],
+  draft: {
+    body: `${LONG_SUMMARY}\n\n`.repeat(8).slice(0, 2200),
+    callToAction:
+      "Garanta já o seu pelo link na bio antes que o estoque de lançamento acabe neste fim de semana prolongado!",
+    hashtags: [
+      "customerfeedbackfromenterpriseonboardingprogrammeretrospective".slice(0, 60),
+      ...Array.from({ length: 19 }, (_, tag) => `tag${tag + 1}`),
+    ],
+    platform: "instagram",
+    tone: "acolhedor, urgente, informativo e levemente bem-humorado",
+  },
+  summary: LONG_SUMMARY,
+};
+
+const deliverableProposal = (index: number) => ({
+  assetIds: [],
+  summary: index % 4 === 1 ? "" : `Ok\n${LONG_URL}`,
+});
+
+const cycle = <T>(items: readonly [T, ...Array<T>], index: number): T =>
+  items[index % items.length] ?? items[0];
 
 const ASSETS = [
   { bytes: 0, kind: "user_upload", mime: "image/png", name: "a.png" },
@@ -161,15 +192,15 @@ const seedLongCompany = async () => {
   await prisma.agentInstance.createMany({ data: members });
 
   const tickets = Array.from({ length: 120 }, (_, index) => ({
-    agentInstanceId: members[index % members.length]?.id ?? "",
+    agentInstanceId: `${LONG}-member-${index % MEMBER_NAMES.length}`,
     brief: `${LONG_SUMMARY}\n\n${LONG_SUMMARY}`,
     companyId: LONG,
     id: `${LONG}-ticket-${index}`,
     origin: "customer",
     result: index % 7 === 4 ? { summary: LONG_SUMMARY } : undefined,
-    status: TICKET_STATUSES[index % TICKET_STATUSES.length] ?? "open",
-    title: TICKET_TITLES[index % TICKET_TITLES.length] ?? "",
-    updatedAt: minutesAgo(index === 0 ? 0 : index ** 3),
+    status: cycle(TICKET_STATUSES, index),
+    title: cycle(TICKET_TITLES, index),
+    updatedAt: minutesAgo(index ** 3),
   }));
 
   await prisma.ticket.createMany({ data: tickets });
@@ -181,25 +212,7 @@ const seedLongCompany = async () => {
       createdAt: minutesAgo(index === 0 ? 525_600 * 3 : index * 37),
       id: `${LONG}-action-${index}`,
       policy: "require_approval" as const,
-      proposed:
-        index % 2 === 0
-          ? {
-              assetIds: [`${LONG}-asset-0`, `${LONG}-asset-1`, "missing-asset"],
-              draft: {
-                body: `${LONG_SUMMARY}\n\n`.repeat(8).slice(0, 2200),
-                callToAction:
-                  "Garanta já o seu pelo link na bio antes que o estoque de lançamento acabe neste fim de semana prolongado!",
-                hashtags: Array.from({ length: 20 }, (_unused, tag) =>
-                  tag === 0
-                    ? "customerfeedbackfromenterpriseonboardingprogrammeretrospective".slice(0, 60)
-                    : `tag${tag}`,
-                ),
-                platform: "instagram",
-                tone: "acolhedor, urgente, informativo e levemente bem-humorado",
-              },
-              summary: LONG_SUMMARY,
-            }
-          : { assetIds: [], summary: index % 4 === 1 ? "" : `Ok\n${LONG_URL}` },
+      proposed: index % 2 === 0 ? PUBLISH_POST_PROPOSAL : deliverableProposal(index),
       status: "pending" as const,
       ticketId: ticket.id,
     })),
@@ -208,13 +221,12 @@ const seedLongCompany = async () => {
   await prisma.activityLog.createMany({
     data: Array.from({ length: 130 }, (_, index) => ({
       companyId: LONG,
-      createdAt: minutesAgo(index === 0 ? 0 : index ** 3),
+      createdAt: minutesAgo(index ** 3),
       id: `${LONG}-activity-${index}`,
       payload:
         index % 3 === 0 ? { email: LONG_EMAIL, feedback: LONG_SUMMARY, url: LONG_URL } : undefined,
-      summary:
-        [LONG_SUMMARY, "Ok", `Convite enviado para ${LONG_EMAIL}`, LONG_URL][index % 4] ?? "",
-      type: ACTIVITY_TYPES[index % ACTIVITY_TYPES.length] ?? "",
+      summary: cycle(ACTIVITY_SUMMARIES, index),
+      type: cycle(ACTIVITY_TYPES, index),
     })),
   });
 
