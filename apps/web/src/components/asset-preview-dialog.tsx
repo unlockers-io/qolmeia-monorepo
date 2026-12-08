@@ -16,6 +16,7 @@ import { cn } from "@repo/ui/lib/utils";
 import type { LibraryAsset } from "@repo/worker-api/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
+import { useState } from "react";
 import { Skeleton } from "skullet/react";
 
 import { queryKeys } from "@/lib/query-keys";
@@ -39,7 +40,13 @@ const SAMPLE_TEXT = [
   "Sexta: depoimento de cliente.",
 ].join("\n");
 
-const AssetPreviewDialog = ({ asset, onClose }: AssetPreviewDialogProps) => {
+const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps) => {
+  const [asset, setAsset] = useState(current);
+
+  if (current !== null && current !== asset) {
+    setAsset(current);
+  }
+
   const wantsText = asset !== null && isText(asset.mimeType);
 
   const { data, isError } = useQuery({
@@ -95,7 +102,7 @@ const AssetPreviewDialog = ({ asset, onClose }: AssetPreviewDialogProps) => {
           onClose();
         }
       }}
-      open={asset !== null}
+      open={current !== null}
     >
       <DialogContent
         className="max-h-(--layout-max-h-dialog-viewport) gap-4 overflow-hidden sm:max-w-2xl"
