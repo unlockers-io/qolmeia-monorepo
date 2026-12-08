@@ -40,22 +40,9 @@ const SAMPLE_TEXT = [
   "Sexta: depoimento de cliente.",
 ].join("\n");
 
-const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps) => {
-  const [asset, setAsset] = useState(current);
-
-  if (current !== null && current !== asset) {
-    setAsset(current);
-  }
-
-  const wantsText = asset !== null && isText(asset.mimeType);
-
+const AssetText = ({ asset }: { asset: LibraryAsset }) => {
   const { data, isError } = useQuery({
-    enabled: wantsText,
     queryFn: async (): Promise<string> => {
-      if (!asset) {
-        throw new Error("no asset");
-      }
-
       const res = await fetch(asset.url);
 
       if (!res.ok) {
@@ -64,11 +51,11 @@ const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps
 
       return res.text();
     },
-    queryKey: queryKeys.assetText(asset?.id),
+    queryKey: queryKeys.assetText(asset.id),
     staleTime: 5 * 60 * 1000,
   });
 
-  const renderText = () => (
+  return (
     <Skeleton
       data={data}
       error={
@@ -82,7 +69,7 @@ const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps
       sample={SAMPLE_TEXT}
     >
       {(text) =>
-        asset?.mimeType === "text/markdown" ? (
+        asset.mimeType === "text/markdown" ? (
           <div className="text-sm leading-relaxed text-foreground">
             <MarkdownResponse>{text}</MarkdownResponse>
           </div>
@@ -94,6 +81,46 @@ const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps
       }
     </Skeleton>
   );
+};
+
+const AssetPreview = ({ asset }: { asset: LibraryAsset }) => {
+  if (isImage(asset.mimeType)) {
+    return (
+      <AssetImage
+        alt={asset.name}
+        className="mx-auto max-h-popover-viewport rounded-lg object-contain"
+        height={800}
+        src={asset.url}
+        width={1200}
+      />
+    );
+  }
+
+  if (isAudio(asset.mimeType)) {
+    return (
+      <audio aria-label={asset.name} className="w-full" controls src={asset.url}>
+        <track kind="captions" />
+      </audio>
+    );
+  }
+
+  if (isText(asset.mimeType)) {
+    return <AssetText asset={asset} />;
+  }
+
+  return (
+    <p className="py-12 text-center text-sm text-muted-foreground">
+      Pré-visualização indisponível para este tipo de arquivo.
+    </p>
+  );
+};
+
+const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps) => {
+  const [asset, setAsset] = useState(current);
+
+  if (current !== null && current !== asset) {
+    setAsset(current);
+  }
 
   return (
     <Dialog
@@ -115,32 +142,7 @@ const AssetPreviewDialog = ({ asset: current, onClose }: AssetPreviewDialogProps
         </DialogHeader>
 
         <div className="max-h-dialog-body overflow-auto">
-          {asset && isImage(asset.mimeType) ? (
-            <AssetImage
-              alt={asset.name}
-              className="mx-auto max-h-popover-viewport rounded-lg object-contain"
-              height={800}
-              src={asset.url}
-              width={1200}
-            />
-          ) : null}
-
-          {asset && isAudio(asset.mimeType) ? (
-            <audio aria-label={asset.name} className="w-full" controls src={asset.url}>
-              <track kind="captions" />
-            </audio>
-          ) : null}
-
-          {asset && isText(asset.mimeType) ? renderText() : null}
-
-          {asset &&
-          !isImage(asset.mimeType) &&
-          !isAudio(asset.mimeType) &&
-          !isText(asset.mimeType) ? (
-            <p className="py-12 text-center text-sm text-muted-foreground">
-              Pré-visualização indisponível para este tipo de arquivo.
-            </p>
-          ) : null}
+          {asset ? <AssetPreview asset={asset} /> : null}
         </div>
 
         <DialogFooter>
