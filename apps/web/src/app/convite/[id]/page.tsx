@@ -1,5 +1,6 @@
 import { SignOutButton } from "@repo/app-shell/sign-out-button";
 import { MAIN_CONTENT_ID } from "@repo/app-shell/skip-link";
+import { Button } from "@repo/ui/components/button";
 import {
   Card,
   CardContent,
@@ -45,7 +46,13 @@ const InvitationPage = (props: InvitationPageProps) => (
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <Button className="w-full" disabled size="lg" type="button">
+              Aceitar convite
+            </Button>
+          }
+        >
           <InvitationAction {...props} />
         </Suspense>
         <SignOutButton className="w-full" label="Entrar com outra conta" />

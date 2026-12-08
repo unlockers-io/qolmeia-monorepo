@@ -49,7 +49,8 @@ const formatBytes = (bytes: number): string => {
 
 type GalleryState = {
   active: KindFilter;
-  confirmIds: ReadonlyArray<string> | null;
+  confirmIds: ReadonlyArray<string>;
+  confirming: boolean;
   deleting: boolean;
   removedIds: ReadonlySet<string>;
   selected: ReadonlySet<string>;
@@ -57,7 +58,8 @@ type GalleryState = {
 
 const INITIAL_STATE: GalleryState = {
   active: "all",
-  confirmIds: null,
+  confirmIds: [],
+  confirming: false,
   deleting: false,
   removedIds: new Set(),
   selected: new Set(),
@@ -106,11 +108,11 @@ const galleryReducer = (state: GalleryState, action: GalleryAction): GalleryStat
     }
 
     case "requestDelete": {
-      return { ...state, confirmIds: action.ids };
+      return { ...state, confirmIds: action.ids, confirming: true };
     }
 
     case "cancelDelete": {
-      return { ...state, confirmIds: null };
+      return { ...state, confirming: false };
     }
 
     case "deleteStart": {
@@ -126,7 +128,7 @@ const galleryReducer = (state: GalleryState, action: GalleryAction): GalleryStat
         selected.delete(id);
       }
 
-      return { ...state, confirmIds: null, deleting: false, removedIds, selected };
+      return { ...state, confirming: false, deleting: false, removedIds, selected };
     }
 
     case "deleteError": {
@@ -169,7 +171,7 @@ type AssetsGalleryProps = {
 const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
   const router = useRouter();
   const [state, dispatch] = useReducer(galleryReducer, INITIAL_STATE);
-  const { active, confirmIds, deleting, removedIds, selected } = state;
+  const { active, confirmIds, confirming, deleting, removedIds, selected } = state;
   const [previewing, setPreviewing] = useState<LibraryAsset | null>(null);
   const ready = useClientReady();
 
@@ -186,10 +188,6 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
   const allSelected = filtered.length > 0 && filtered.every((a) => selected.has(a.id));
 
   const confirmDelete = async () => {
-    if (!confirmIds) {
-      return;
-    }
-
     dispatch({ type: "deleteStart" });
 
     try {
@@ -215,7 +213,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
     );
   }
 
-  const confirmCount = confirmIds?.length ?? 0;
+  const confirmCount = confirmIds.length;
 
   return (
     <div className="flex flex-col gap-5">
@@ -324,16 +322,18 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
                   </button>
                 </Card>
               </div>
-              <input
-                aria-label={`Selecionar ${asset.name}`}
-                checked={isSelected}
-                className="absolute top-2 left-2 size-4 cursor-pointer accent-primary"
-                disabled={!ready}
-                onChange={() => {
-                  dispatch({ id: asset.id, type: "toggleSelect" });
-                }}
-                type="checkbox"
-              />
+              <label className="absolute top-0 left-0 flex cursor-pointer p-2">
+                <input
+                  aria-label={`Selecionar ${asset.name}`}
+                  checked={isSelected}
+                  className="size-4 cursor-pointer accent-primary"
+                  disabled={!ready}
+                  onChange={() => {
+                    dispatch({ id: asset.id, type: "toggleSelect" });
+                  }}
+                  type="checkbox"
+                />
+              </label>
               <button
                 aria-label={`Excluir ${asset.name}`}
                 className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors after:absolute after:-inset-2 hover:bg-background hover:text-destructive active:bg-background active:text-destructive"
@@ -356,7 +356,7 @@ const AssetsGallery = ({ assets }: AssetsGalleryProps) => {
             dispatch({ type: "cancelDelete" });
           }
         }}
-        open={confirmIds !== null}
+        open={confirming}
       >
         <DialogContent className="sm:max-w-md" showCloseButton={false}>
           <DialogCloseButton />

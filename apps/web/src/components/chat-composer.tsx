@@ -260,7 +260,7 @@ const ChatComposer = ({ onSend, status }: ChatComposerProps) => {
           aria-label="Mensagem"
           autoComplete="off"
           className={cn(
-            "max-h-40 min-h-11 w-full resize-none rounded-md bg-transparent px-2 py-2 text-base outline-none",
+            "max-h-40 min-h-11 w-full resize-none rounded-xs bg-transparent px-2 py-2 text-base outline-none",
             "placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:text-sm",
           )}
           disabled={submitting}
