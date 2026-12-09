@@ -38,7 +38,9 @@
     "react-dom",
     "@react-email/ui",
     "postcss-load-config",
-    "@shadcn/lint"
+    "@shadcn/lint",
+    "outtrue",
+    "systomic"
   ],
   "rules": {
     "unused-dependencies": "warn",

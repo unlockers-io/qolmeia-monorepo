@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@repo/identity": "workspace:*",
+    "cn": "^0.5.2",
     "resend": "^6.39.0",
     "zod": "^4.6.7"
   },

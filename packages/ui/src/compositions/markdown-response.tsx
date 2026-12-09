@@ -16,7 +16,7 @@ const renderImage = ({ alt, className, src }: ImgOverrideProps, loading: "eager"
   typeof src !== "string" || src === "" ? null : (
     <AssetImage
       alt={alt === undefined || alt === "" ? DELIVERED_IMAGE_ALT : alt}
-      className={cn("h-auto max-h-80 w-auto rounded-md object-contain", className)}
+      className={cn("size-auto max-h-80 rounded-md object-contain", className)}
       height={800}
       loading={loading}
       src={src}
