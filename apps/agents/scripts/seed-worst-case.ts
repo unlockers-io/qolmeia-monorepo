@@ -59,7 +59,7 @@ const TICKET_STATUSES = [
 ] as const;
 
 const TICKET_TITLES = [
-  "Q3 Board Deck — FINAL (revised) v12 [approved by legal] para o lançamento da cole",
+  "Q3 Board Deck - FINAL (revised) v12 [approved by legal] para o lançamento da cole",
   "IMG_20250914_183022_HDR_portrait_edited_edited_final_v2_aprovado_pelo_cliente.HEIC",
   "Post",
   "Benachrichtigungseinstellungen für die Datenschutzgrundverordnungskonformität",
@@ -128,7 +128,7 @@ const ASSETS = [
     bytes: 1023,
     kind: "knowledge_doc",
     mime: "text/markdown",
-    name: "Q3 Board Deck — FINAL (revised) v12 [approved by legal].md",
+    name: "Q3 Board Deck - FINAL (revised) v12 [approved by legal].md",
   },
   { bytes: 1_048_575, kind: "audio", mime: "audio/mpeg", name: "locução.mp3" },
   { bytes: 1284, kind: "generated_image", mime: "image/webp", name: "" },

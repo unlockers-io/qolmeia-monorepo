@@ -123,7 +123,10 @@ const ApprovalsView = ({ filtered, items }: ApprovalsViewProps) => {
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           aria-hidden
-                          className={`flex size-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white ${agentAvatarClass(action.agent.role, action.agent.workerKind)}`}
+                          className={cn(
+                            "flex size-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white",
+                            agentAvatarClass(action.agent.role, action.agent.workerKind),
+                          )}
                         >
                           {agentInitials(action.agent.name)}
                         </span>

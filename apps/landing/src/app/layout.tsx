@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { bodyFont, fontVariables } from "@repo/app-shell/root-layout";
 import { MAIN_CONTENT_ID, SkipLink } from "@repo/app-shell/skip-link";
 import { displayName } from "@repo/identity";
+import { cn } from "@repo/ui/lib/utils";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -46,8 +47,8 @@ export const metadata: Metadata = {
 export { viewport } from "@repo/app-shell/root-layout";
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
-  <html className={`${fontVariables} scroll-smooth`} lang="pt-BR">
-    <body className={`${bodyFont} flex min-h-dvh flex-col antialiased`}>
+  <html className={cn(fontVariables, "scroll-smooth")} lang="pt-BR">
+    <body className={cn(bodyFont, "flex min-h-dvh flex-col antialiased")}>
       <SkipLink />
       <Header />
       <main className="flex-1" id={MAIN_CONTENT_ID}>

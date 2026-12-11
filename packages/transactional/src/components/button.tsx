@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Button as EmailButton } from "react-email";
 
 type ButtonProps = {
@@ -21,10 +22,7 @@ const Button = ({ children, fullWidth = false, href, variant = "primary" }: Butt
   const widthClass = fullWidth ? "block w-full max-w-full" : "inline-block";
 
   return (
-    <EmailButton
-      className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${widthClass}`}
-      href={href}
-    >
+    <EmailButton className={cn(BASE_CLASSES, VARIANT_CLASSES[variant], widthClass)} href={href}>
       {children}
     </EmailButton>
   );
