@@ -145,6 +145,20 @@ describe("confirmTeam", () => {
     ]);
   });
 
+  it("confirms once when two confirmations race", async () => {
+    await Promise.all([confirm(), confirm()]);
+
+    await expect(counts()).resolves.toEqual({ instances: 2, teams: 1 });
+    await expect(
+      db((client) => client.memoryFact.count({ where: { companyId: COMPANY_ID } })),
+    ).resolves.toBe(3);
+    await expect(
+      db((client) =>
+        client.activityLog.count({ where: { companyId: COMPANY_ID, type: "TEAM_CONFIRMED" } }),
+      ),
+    ).resolves.toBe(1);
+  });
+
   it("keeps later hires and leaves memory and activity alone on re-confirm", async () => {
     await confirm();
 

@@ -1,3 +1,4 @@
+import type { Prisma } from "@repo/db/worker";
 import type { CompanyBrief } from "@repo/worker-api/brief";
 import type { ConfirmTeamResponse } from "@repo/worker-api/contracts";
 
@@ -35,6 +36,11 @@ const briefFacts = (brief: Partial<CompanyBrief>, agentInstanceId: string): Arra
   ];
 };
 
+/** Holds the company row until commit, so a concurrent confirmation sees this one as a re-confirm. */
+const lockCompany = async (tx: Prisma.TransactionClient, companyId: string): Promise<void> => {
+  await tx.$queryRaw`SELECT id FROM company WHERE id = ${companyId} FOR UPDATE`;
+};
+
 const confirmTeam = async (
   env: Env,
   db: PrismaClient,
@@ -47,6 +53,8 @@ const confirmTeam = async (
   const workerIds = templateIds.map((templateId) => workerIdFor(templateId, companyId));
 
   await db.$transaction(async (tx) => {
+    await lockCompany(tx, companyId);
+
     const [company, templates] = await Promise.all([
       getCompany(tx, companyId),
       listEntitledTemplates(tx, companyId, templateIds),
